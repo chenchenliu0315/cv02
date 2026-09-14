@@ -1,0 +1,13 @@
+{
+  "name": "lin-man-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "林满的动态个人作品集",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
