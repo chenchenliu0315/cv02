@@ -3,110 +3,116 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="林满的动态个人作品集，记录设计、代码与一些正在发生的好事情。">
-  <title>林满 / Designer & Developer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#f8f2ff">
+  <meta name="description" content="晨晨的 Y2K 梦境地图，点击探索我的学习、作品与创作经历。">
+  <title>晨晨的 Y2K 梦境地图</title>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="回到首页">
-      <span class="brand-mark">CC</span>
-      <span>Chenchen LIU<span class="brand-dot">.</span></span>
+<body class="atlas-page">
+    <!-- 导航区 -->
+  <header class="site-header atlas-header">
+    <a class="brand atlas-brand" href="#top" aria-label="返回首页">
+      <span class="atlas-brand-name">晨晨</span>
+      <span class="atlas-brand-subtitle">Y2K DREAM MAP</span>
     </a>
-    <nav class="main-nav" aria-label="主导航">
-      <a href="#work">作品</a>
-      <a href="#about">关于我</a>
-      <a href="#notes">随笔</a>
+    <nav class="atlas-nav" aria-label="主导航">
+      <a href="#map">探索地图</a>
+      <a href="#map" data-card-target="1">关于我</a>
+      <a href="#map" data-card-target="9">联系我</a>
     </nav>
-    <button class="menu-toggle icon-button" type="button" aria-label="打开菜单" aria-expanded="false" title="打开菜单"><span></span><span></span></button>
-    <button class="theme-toggle icon-button" type="button" aria-label="切换深色模式" title="切换深色模式">
-      <span class="sun-icon">☼</span><span class="moon-icon">☾</span>
-    </button>
+    <div class="atlas-exploration">
+      <span class="atlas-progress-label">EXPLORE</span>
+      <div class="atlas-progress-track" role="progressbar" aria-label="已探索卡片" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-valuetext="0 / 10">
+        <span class="atlas-progress-fill"></span>
+      </div>
+      <span class="atlas-progress-count"><span class="atlas-progress-current">0</span><span>/10</span></span>
+    </div>
   </header>
 
+  <!-- 首屏区 -->
   <main id="top">
-    <section class="hero section-shell">
-      <div class="hero-copy reveal">
-        <p class="eyebrow"><span class="status-dot"></span><span data-content="availability"></span></p>
-        <h1>把复杂的事，<br><em>做的轻松愉悦</em></h1>
-        <p class="hero-intro" data-content="intro"></p>
-        <div class="hero-actions">
-          <a class="button button-dark" href="#work">看看我的作品 <span>↘</span></a>
-          <a class="text-link" data-content="email" href="mailto:hello@linman.design">联系我 <span>↗</span></a>
+    <section class="atlas-intro" aria-labelledby="intro-title">
+      <div class="atlas-hero-content">
+        <p class="atlas-eyebrow"><span class="atlas-live-dot"></span>WELCOME TO MY DREAM MAP</p>
+        <h1 id="intro-title" aria-label="欢迎来到晨晨的 Y2K 梦境地图"><span class="atlas-typewriter" aria-hidden="true">欢迎来到晨晨的 Y2K 梦境地图！</span><span class="atlas-typewriter-caret" aria-hidden="true"></span></h1>
+        <p class="atlas-intro-hint">点击卡片查看详情</p>
+        <a href="#map" class="atlas-scroll-link"><span class="atlas-scroll-icon">↓</span> 下滑开始探索</a>
+      </div>
+      <span class="atlas-index" aria-hidden="true">DREAM MAP<br>10 STOPS</span>
+    </section>
+
+    <!-- 地图区 -->
+    <section class="atlas-map-section atlas-grid-section" id="map" aria-labelledby="map-title">
+      <div class="atlas-section-heading">
+        <div>
+          <p class="atlas-eyebrow">01 / MY LITTLE UNIVERSE</p>
+          <h2 id="map-title">我的灵感地图</h2>
         </div>
+        <p>十个小小坐标，<br>拼成我的创作世界。</p>
       </div>
-      <div class="hero-art reveal reveal-delay" aria-label="个人照片与介绍">
-        <div class="art-frame">
-          <img src="个人照.png" alt="晨晨的个人照片">
-          <div class="art-note note-yellow">keep<br>curious</div>
-          <div class="art-note note-pink">01<br><small>selected<br>work</small></div>
-          <div class="scribble">✳</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="ticker" aria-label="个人关键词">
-      <div class="ticker-track"><span>设计思考</span><b>✳</b><span>产品体验</span><b>✳</b><span>代码表达</span><b>✳</b><span>保持好奇</span><b>✳</b><span>设计思考</span><b>✳</b><span>产品体验</span><b>✳</b></div>
-    </section>
-
-    <section class="work-section section-shell" id="work">
-      <div class="section-heading reveal">
-        <div><p class="section-kicker">01 / SELECTED WORK</p><h2>一些认真做过的事<span class="accent">.</span></h2></div>
-        <p class="section-aside">每个项目都是一次<br>把想法变成现实的练习。</p>
-      </div>
-      <div class="filter-bar" role="toolbar" aria-label="作品筛选">
-        <button class="filter-button is-active" data-filter="all">全部 <span data-count="all"></span></button>
-        <button class="filter-button" data-filter="产品设计">产品设计 <span data-count="产品设计"></span></button>
-        <button class="filter-button" data-filter="品牌视觉">品牌视觉 <span data-count="品牌视觉"></span></button>
-        <button class="filter-button" data-filter="实验项目">实验项目 <span data-count="实验项目"></span></button>
-      </div>
-      <div class="project-grid" id="project-grid"></div>
-    </section>
-
-    <section class="about-section section-shell" id="about">
-      <div class="about-photo reveal"><img src="a1ccefb560a26d34453a39bfe0375cdf.jpg" alt="沉浸式艺术展览现场"><span class="photo-label">good people<br>make good work</span></div>
-      <div class="about-content reveal reveal-delay">
-        <p class="section-kicker">02 / A LITTLE ABOUT ME</p>
-        <h2>你好，我是晨晨。<br><span>一个有趣的学生</span></h2>
-        <p class="body-copy" data-content="bio"></p>
-        <div class="skill-list" id="skill-list"></div>
-        <div class="resume-row"><a class="button button-yellow" data-content="resumeLink" href="#">下载简历 <span>↓</span></a><span class="resume-meta">PDF · 2.4 MB · 2024</span></div>
-      </div>
-    </section>
-
-    <section class="notes-section section-shell" id="notes">
-      <div class="section-heading reveal"><div><p class="section-kicker">03 / NOTES FROM THE FIELD</p><h2>如何落实我的计划与工作思路<span class="accent">!</span></h2></div><a class="text-link" href="mailto:hello@linman.design?subject=你好，林满">订阅随笔 <span>↗</span></a></div>
-      <div class="notes-grid" id="notes-grid"></div>
-    </section>
-
-    <section class="faq-section section-shell reveal" id="faq">
-      <div class="section-heading"><div><p class="section-kicker">04 / FAQ</p><h2>还有一些问题<span class="accent">?</span></h2></div></div>
-      <div class="faq-list">
-        <details class="faq-item" open><summary>你通常如何开始一个项目？<span class="faq-icon">+</span></summary><div class="faq-answer"><p>先明确真实问题与目标，再整理内容、节奏和可执行的下一步。</p></div></details>
-        <details class="faq-item"><summary>可以合作哪些类型的工作？<span class="faq-icon">+</span></summary><div class="faq-answer"><p>展览策划、新媒体内容、视觉表达和需要细致统筹的创意项目。</p></div></details>
-        <details class="faq-item"><summary>如何联系与获取更多资料？<span class="faq-icon">+</span></summary><div class="faq-answer"><p>可以通过页面上的邮箱联系我，我会尽快回复并提供合适的项目资料。</p></div></details>
+      <div class="atlas-grid-map" id="atlas-grid-map" role="group" aria-label="十张个人经历探索卡片"></div>
+      <div class="atlas-grid-footnote">
+        <span><i aria-hidden="true">✦</i> 点亮卡片，解锁我的故事</span>
+        <span class="atlas-explored-summary">已探索 <b>0</b> / 10</span>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-shell">
-    <div><span class="footer-mark">CC<span class="accent">.</span></span><p>保持联系，保持有趣。</p></div>
-    <div class="footer-links"><a data-content="email" href="mailto:hello@linman.design"></a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://www.behance.net" target="_blank" rel="noreferrer">Behance ↗</a></div>
-    <p class="copyright">© <span id="year"></span> Chenchen Liu</p>
+  <!-- 弹窗区 -->
+  <dialog class="atlas-card-dialog" id="atlas-card-dialog" aria-labelledby="atlas-dialog-title">
+    <header class="atlas-dialog-header">
+      <div class="atlas-dialog-heading">
+        <span class="atlas-dialog-icon" aria-hidden="true"></span>
+        <div class="atlas-dialog-heading-copy">
+          <div class="atlas-dialog-topline"><span class="atlas-dialog-level"></span><span class="atlas-dialog-status">✓ 已探索</span></div>
+          <h2 id="atlas-dialog-title"></h2>
+        </div>
+      </div>
+      <button class="atlas-dialog-close" type="button" aria-label="关闭详情">×</button>
+    </header>
+    <p class="atlas-dialog-kicker">A LITTLE PIECE OF MY WORLD</p>
+    <p class="atlas-dialog-summary"></p>
+    <p class="atlas-dialog-detail"></p>
+    <div class="atlas-dialog-tags"></div>
+    <a class="atlas-dialog-contact" href="mailto:chenchenliu0315@gmail.com" hidden>发邮件和我聊聊 <span>↗</span></a>
+    <section class="atlas-dialog-works" aria-labelledby="atlas-dialog-works-title">
+      <div class="atlas-dialog-works-heading">
+        <h3 id="atlas-dialog-works-title">作品片段</h3>
+        <span>CREATIVE ARCHIVE</span>
+      </div>
+      <div class="atlas-dialog-project-grid"></div>
+    </section>
+    <footer class="atlas-dialog-actions">
+      <button class="atlas-dialog-return" type="button">返回地图</button>
+      <button class="atlas-dialog-next" type="button">下一站 <span aria-hidden="true">→</span></button>
+    </footer>
+  </dialog>
+
+  <!-- 简历展示区：完成十个星球探索后解锁双语简历。 -->
+  <dialog class="atlas-resume-dialog" id="atlas-resume-dialog" aria-labelledby="atlas-resume-title" aria-describedby="atlas-resume-description">
+    <header class="atlas-resume-header">
+      <div>
+        <p class="atlas-resume-kicker">ALL 10 PLANETS UNLOCKED ✦</p>
+        <h2 id="atlas-resume-title">完整探索了我的小宇宙！</h2>
+        <p id="atlas-resume-description">把我的经历，收藏成两种语言的简历。</p>
+      </div>
+      <button class="atlas-resume-close" type="button" aria-label="关闭简历">×</button>
+    </header>
+    <div class="atlas-resume-cards" id="atlas-resume-cards"></div>
+    <footer class="atlas-resume-footer">
+      <span>THANK YOU FOR EXPLORING MY DREAM MAP</span>
+      <button class="atlas-resume-dismiss" type="button">继续探索 <span aria-hidden="true">✦</span></button>
+    </footer>
+  </dialog>
+
+  <footer class="atlas-footer">
+    <a class="brand atlas-brand" href="#top"><span class="atlas-brand-name">晨晨</span><span class="atlas-brand-subtitle">Y2K DREAM MAP</span></a>
+    <p>保持好奇，继续探索。</p>
+    <a href="mailto:chenchenliu0315@gmail.com">chenchenliu0315@gmail.com <span>↗</span></a>
+    <span class="atlas-copyright">© <span id="atlas-year"></span> Chenchen Liu</span>
   </footer>
-  <div class="menu-backdrop" hidden></div>
-  <aside class="mobile-drawer" aria-hidden="true" aria-label="移动端导航">
-    <button class="drawer-close icon-button" type="button" aria-label="关闭菜单">×</button>
-    <nav class="drawer-nav"><a href="#work">作品</a><a href="#about">关于我</a><a href="#notes">随笔</a><a href="#faq">FAQ</a></nav>
-  </aside>
-  <div class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contact-modal-title" hidden>
-    <div class="contact-modal-card"><button class="modal-close icon-button" type="button" aria-label="关闭弹窗">×</button><p class="section-kicker">CONTACT</p><h2 id="contact-modal-title">一起做点有趣的事。</h2><p>欢迎通过邮件告诉我你的想法。</p><a class="button button-dark" data-content="email" href="mailto:hello@linman.design">发送邮件 <span>↗</span></a></div>
-  </div>
-  <script src="data.js?v=20260914"></script>
-  <script src="script.js"></script>
+  <!-- 脚本区 -->
+  <script src="data.js"></script>
+  <script src="map.js"></script>
 </body>
 </html>

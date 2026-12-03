@@ -24,7 +24,7 @@ function renderProjects(filter = 'all') {
   const projects = filter === 'all' ? data.projects : data.projects.filter((project) => project.type === filter);
   document.getElementById('project-grid').innerHTML = projects.map((project, index) => `
     <article class="project-card reveal project-${project.color} ${index % 2 ? 'project-offset' : ''}">
-      <a class="project-image" href="mailto:${data.email}?subject=${encodeURIComponent(`想了解 ${project.title} 项目`)}" aria-label="查看${project.title}项目">
+      <a class="project-image" href="${project.color === 'orange' ? 'city.html' : `mailto:${data.email}?subject=${encodeURIComponent(`想了解 ${project.title} 项目`)}`}" aria-label="查看${project.title}项目">
         <img src="${project.image}" alt="${project.title}项目配图"><span class="project-number">${project.number}</span><span class="view-project">查看项目 ↗</span>
       </a>
       <div class="project-info"><div><p class="project-type">${project.type} · ${project.year}</p><h3>${project.title}</h3><p>${project.description}</p></div><span class="project-tag">${project.type}</span></div>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>City / Chenchen Liu</title>
+	<link rel="stylesheet" href="styles.css">
+	<style>
+		.city-page { min-height:100vh; }
+		.city-page .hero { min-height:calc(100vh - 84px); background:#05070d; color:#f5f7ff; overflow:hidden; }
+		.city-page .hero-glow-layer { display:none; }
+		.city-page .hero-copy, .city-page .hero-art { opacity:1; transform:none; }
+		.city-page .hero-copy > * { opacity:1; transform:none; transition:none; }
+		.city-page .hero-copy { z-index:3; }
+		.city-page .hero-art { z-index:3; }
+		.city-page .hero h1 em { color:#f5f7ff; }
+		.city-page .hero-intro, .city-page .eyebrow { color:#b5bdcf; }
+		.city-page .status-dot { background:#e86a92; box-shadow:0 0 0 5px rgba(232,106,146,.16); }
+		.city-page .button-dark { background:#9d4edd; }
+		.city-page .text-link { color:#d7dced; }
+		.city-page .art-frame { background:rgba(28,38,62,.78); border:1px solid rgba(159,180,221,.34); }
+		.city-page .art-frame:before { border-color:rgba(231,239,255,.68); }
+		.city-page .art-note { box-shadow:3px 3px 0 rgba(0,0,0,.65); }
+		.city-scene { position:absolute; inset:0; z-index:1; width:100%; height:100%; display:block; pointer-events:none; }
+		.city-scene-fallback { position:absolute; inset:0; z-index:1; display:grid; place-items:center; color:#8d98b0; font:11px 'DM Mono',monospace; letter-spacing:.14em; text-transform:uppercase; background:linear-gradient(168deg,transparent 54%,rgba(77,101,143,.18) 54.2%,transparent 54.5%),repeating-linear-gradient(90deg,transparent 0 56px,rgba(91,119,165,.14) 57px 58px),repeating-linear-gradient(0deg,transparent 0 38px,rgba(91,119,165,.13) 39px 40px); }
+		.city-scene-fallback::before { content:''; position:absolute; inset:18% 8% 0; opacity:.5; background:linear-gradient(90deg,transparent 0 8%,#18243a 8% 12%,transparent 12% 20%,#263752 20% 27%,transparent 27% 35%,#17253d 35% 44%,transparent 44% 51%,#2b3c5b 51% 58%,transparent 58% 67%,#1a2941 67% 75%,transparent 75% 84%,#263753 84% 91%,transparent 91%),linear-gradient(0deg,#0b1220 0 32%,transparent 32%); clip-path:polygon(0 100%,0 52%,8% 52%,8% 35%,16% 35%,16% 62%,25% 62%,25% 23%,34% 23%,34% 48%,43% 48%,43% 15%,52% 15%,52% 54%,61% 54%,61% 30%,69% 30%,69% 43%,78% 43%,78% 20%,88% 20%,88% 49%,100% 49%,100% 100%); }
+		.city-page .hero-copy, .city-page .hero-art { opacity:1; transform:none; }
+		.city-page .hero-glow-layer { opacity:.18; }
+		.city-model { padding:80px 32px 120px; }
+		.city-model .sketchfab-embed-wrapper { width:min(100%,1100px); margin:0 auto; }
+		.city-model iframe { display:block; width:100%; aspect-ratio:16 / 9; border:0; }
+		.city-credit { margin:8px 0 0; color:var(--soft); font-size:12px; }
+		.city-credit a { color:var(--muted); font-weight:700; }
+		.city-fallback { margin:12px 0 0; color:var(--soft); font-size:12px; }
+		.city-fallback a { color:var(--cta-hover); font-weight:700; }
+		@media (max-width:760px) {
+			.city-page .hero { min-height:auto; }
+			.city-scene { display:none; }
+			.city-model { padding:60px 20px 80px; }
+			.city-model iframe { aspect-ratio:4 / 3; }
+		}
+	</style>
+</head>
+<body>
+	<div class="noise" aria-hidden="true"></div>
+	<header class="site-header">
+		<a class="brand" href="index.html#top" aria-label="回到首页">
+			<span class="brand-mark">CC</span>
+			<span>Chenchen LIU<span class="brand-dot">.</span></span>
+		</a>
+		<nav class="main-nav" aria-label="主导航">
+			<a href="index.html#work">作品</a>
+			<a href="index.html#about">关于我</a>
+			<a href="index.html#notes">随笔</a>
+		</nav>
+		<a class="icon-button theme-toggle" href="index.html" aria-label="返回作品集首页" title="返回作品集首页">☼</a>
+	</header>
+
+	<main>
+		<section class="hero section-shell">
+			<canvas class="city-scene" aria-hidden="true"></canvas>
+			<div class="city-scene-fallback" aria-hidden="true">wire city / spatial study</div>
+			<div class="hero-glow-layer" aria-hidden="true">
+				<span class="hero-glow hero-glow-pink"></span>
+				<span class="hero-glow hero-glow-lilac"></span>
+				<span class="hero-glow hero-glow-blue"></span>
+				<span class="hero-glow hero-glow-rose"></span>
+			</div>
+			<div class="hero-copy">
+				<p class="eyebrow"><span class="status-dot"></span><span>正在探索城市与空间</span></p>
+				<h1>把复杂的事，<br><em>做的轻松愉悦</em></h1>
+				<p class="hero-intro">从真实空间出发，把观察、想象和技术组织成可以被体验的作品。</p>
+				<div class="hero-actions">
+					<a class="button button-dark" href="#city-model">查看城市模型 <span>↘</span></a>
+					<a class="text-link" href="index.html#work">返回作品集 <span>↗</span></a>
+				</div>
+			</div>
+			<div class="hero-art" aria-label="个人照片与介绍">
+				<div class="art-frame">
+					<img src="个人照.png" alt="晨晨的个人照片">
+					<div class="art-note note-yellow">keep<br>curious</div>
+					<div class="art-note note-pink">CITY<br><small>spatial<br>study</small></div>
+					<div class="scribble">✳</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="city-model" id="city-model">
+			<div class="sketchfab-embed-wrapper">
+				<iframe title="Wire Frame City 001" frameborder="0" allow="autoplay; fullscreen; xr-spatial-tracking" src="https://sketchfab.com/models/ffe587c35191442082ea9a417abada2d/embed"></iframe>
+				<p class="city-credit"><a href="https://sketchfab.com/3d-models/wire-frame-city-001-ffe587c35191442082ea9a417abada2d" target="_blank" rel="nofollow">Wire Frame City 001</a> by <a href="https://sketchfab.com/giimann" target="_blank" rel="nofollow">Giimann</a> on <a href="https://sketchfab.com" target="_blank" rel="nofollow">Sketchfab</a></p>
+				<p class="city-fallback">如果模型未显示，请通过本地服务器访问，或<a href="https://sketchfab.com/3d-models/wire-frame-city-001-ffe587c35191442082ea9a417abada2d" target="_blank" rel="noreferrer">在 Sketchfab 中打开</a>。</p>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer section-shell">
+		<div><span class="footer-mark">CC<span class="accent">.</span></span><p>保持联系，保持有趣。</p></div>
+		<div class="footer-links"><a href="mailto:Chenchen%20Liu@163.com">Chenchen Liu@163.com</a><a href="https://www.linkedin.com" target="_blank" rel="noreferrer">LinkedIn ↗</a><a href="https://www.behance.net" target="_blank" rel="noreferrer">Behance ↗</a></div>
+		<p class="copyright">© 2026 Chenchen Liu</p>
+	</footer>
+	<script type="module">
+		import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js';
+
+		const canvas = document.querySelector('.city-scene');
+		const hero = document.querySelector('.city-page .hero');
+		const fallback = document.querySelector('.city-scene-fallback');
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const mobile = window.matchMedia('(hover: none), (pointer: coarse)').matches || window.innerWidth <= 760;
+
+		if (!canvas || !hero || reduceMotion || mobile) {
+			canvas?.remove();
+		} else if (!THREE.WebGLRenderer) {
+			canvas.remove();
+			fallback?.classList.add('is-visible');
+		} else {
+			const scene = new THREE.Scene();
+			const camera = new THREE.PerspectiveCamera(42, 1, .1, 900);
+			camera.position.set(0, 28, 92);
+			camera.lookAt(0, 8, -30);
+			const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
+			renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+			renderer.setClearColor(0x05070d, 1);
+			const city = new THREE.Group();
+			city.rotation.y = -.12;
+			scene.add(city);
+
+			const lineMaterial = new THREE.LineBasicMaterial({ color:0x7182a6, transparent:true, opacity:.54 });
+			const brightMaterial = new THREE.LineBasicMaterial({ color:0xe86a92, transparent:true, opacity:.72 });
+			const roadMaterial = new THREE.LineBasicMaterial({ color:0x384968, transparent:true, opacity:.48 });
+
+			const addBox = (x, z, width, depth, height, material) => {
+				const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(width, height, depth));
+				const building = new THREE.LineSegments(edges, material);
+				building.position.set(x, height / 2, z);
+				city.add(building);
+			};
+
+			for (let x = -62; x <= 62; x += 12) {
+				for (let z = -105; z <= 12; z += 15) {
+					const distance = Math.abs(x) + Math.abs(z + 42) * .16;
+					const height = 5 + ((Math.sin(x * 1.7 + z) + 1) * 7) + Math.max(0, 18 - distance * .12);
+					const width = 5 + ((x + z) % 3 + 3) * .5;
+					addBox(x + (z % 2) * 2, z, width, 8, height, (x + z) % 5 === 0 ? brightMaterial : lineMaterial);
+				}
+			}
+
+			for (let x = -100; x <= 100; x += 10) {
+				const points = [new THREE.Vector3(x, .08, 18), new THREE.Vector3(x * .72, .08, -125)];
+				city.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), roadMaterial));
+			}
+			for (let z = -120; z <= 20; z += 12) {
+				const points = [new THREE.Vector3(-105, .08, z), new THREE.Vector3(105, .08, z)];
+				city.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), roadMaterial));
+			}
+
+			const lights = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color:0xf4a4bc, size:1.1, transparent:true, opacity:.82, sizeAttenuation:true }));
+			const lightPositions = [];
+			for (let i = 0; i < 150; i += 1) lightPositions.push((Math.random() - .5) * 135, 1.2 + Math.random() * 26, -110 + Math.random() * 120);
+			lights.geometry.setAttribute('position', new THREE.Float32BufferAttribute(lightPositions, 3));
+			city.add(lights);
+
+			const resize = () => {
+				const rect = hero.getBoundingClientRect();
+				renderer.setSize(rect.width, rect.height, false);
+				camera.aspect = rect.width / rect.height;
+				camera.updateProjectionMatrix();
+			};
+			let animationFrame;
+			const animate = (time) => {
+				city.position.y = Math.sin(time * .00018) * .7;
+				city.rotation.y = -.12 + Math.sin(time * .00012) * .018;
+				renderer.render(scene, camera);
+				animationFrame = requestAnimationFrame(animate);
+			};
+			window.addEventListener('resize', resize);
+			resize();
+			fallback?.remove();
+			animationFrame = requestAnimationFrame(animate);
+			window.addEventListener('beforeunload', () => cancelAnimationFrame(animationFrame), { once:true });
+		}
+	</script>
+</body>
+</html>

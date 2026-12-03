@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#292248"/>
+      <stop offset=".52" stop-color="#5369ab"/>
+      <stop offset="1" stop-color="#8c63b9"/>
+    </linearGradient>
+    <linearGradient id="panel" x2="1" y2="1">
+      <stop stop-color="#f8d8f2"/>
+      <stop offset="1" stop-color="#c1eaff"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg)"/>
+  <path d="M0 420h800M0 450h800M0 480h800M80 0v500m80 0V0m80 0v500m80 0V0m80 0v500m80 0V0m80 0v500m80 0V0" stroke="#fff" stroke-opacity=".09"/>
+  <rect x="148" y="104" width="504" height="292" rx="22" fill="#1d2149" stroke="#d7ddff" stroke-opacity=".75" stroke-width="3"/>
+  <rect x="170" y="127" width="460" height="246" rx="12" fill="url(#panel)"/>
+  <rect x="193" y="151" width="136" height="196" rx="9" fill="#fa9dcf"/>
+  <circle cx="260" cy="230" r="42" fill="#fff" fill-opacity=".74"/>
+  <path d="M212 324c26-42 70-42 96 0" fill="none" stroke="#fff" stroke-opacity=".82" stroke-width="8" stroke-linecap="round"/>
+  <rect x="354" y="166" width="229" height="17" rx="8" fill="#7666aa"/>
+  <rect x="354" y="203" width="192" height="10" rx="5" fill="#fff" fill-opacity=".9"/>
+  <rect x="354" y="227" width="220" height="10" rx="5" fill="#fff" fill-opacity=".8"/>
+  <rect x="354" y="251" width="170" height="10" rx="5" fill="#fff" fill-opacity=".8"/>
+  <rect x="354" y="293" width="114" height="42" rx="21" fill="#7e68bd"/>
+  <text x="40" y="58" fill="#fff" fill-opacity=".78" font-family="Arial,sans-serif" font-size="16" letter-spacing="4">WORK IMAGE 04 · REPLACE ME</text>
+</svg>
