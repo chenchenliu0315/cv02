@@ -33,12 +33,28 @@
   <main id="top">
     <section class="atlas-intro" aria-labelledby="intro-title">
       <div class="atlas-hero-content">
-        <p class="atlas-eyebrow"><span class="atlas-live-dot"></span>WELCOME TO MY DREAM MAP</p>
-        <h1 id="intro-title" aria-label="欢迎来到晨晨的 Y2K 梦境地图"><span class="atlas-typewriter" aria-hidden="true">欢迎来到晨晨的 Y2K 梦境地图！</span><span class="atlas-typewriter-caret" aria-hidden="true"></span></h1>
-        <p class="atlas-intro-hint">点击卡片查看详情</p>
-        <a href="#map" class="atlas-scroll-link"><span class="atlas-scroll-icon">↓</span> 下滑开始探索</a>
+        <p class="atlas-eyebrow">PERSONAL PORTFOLIO · CICI 的个人作品集</p>
+        <h1 id="intro-title" aria-label="欢迎来到 CICI 的世界">
+          <span class="atlas-title-line">欢迎来到</span>
+          <span class="atlas-title-line">CICI 的</span>
+          <span class="atlas-title-line">世界</span>
+        </h1>
+        <p class="atlas-interaction-hint"><span class="atlas-pointer-icon" aria-hidden="true">↖</span> 移动鼠标，让图像随你出现又消散</p>
+        <p class="atlas-intro-hint">这里收集了我的作品与灵感。把鼠标移进画面，图片会沿着你的轨迹浮现，又在你离开后悄悄消失。</p>
+        <a href="#map" class="atlas-view-works-button">查看作品 <span aria-hidden="true">→</span></a>
       </div>
-      <span class="atlas-index" aria-hidden="true">DREAM MAP<br>10 STOPS</span>
+      <div class="atlas-photo-stack" role="group" aria-label="首页全屏鼠标交互图片舞台"></div>
+      <div class="atlas-audio-controls" role="group" aria-label="音频控制">
+        <button class="atlas-audio-toggle" type="button" aria-pressed="false" aria-label="开启背景音乐与音效">
+          <span aria-hidden="true">♫</span>
+          <span data-audio-label>开启声音</span>
+        </button>
+        <label class="atlas-audio-volume">
+          <span>音量</span>
+          <input type="range" min="0" max="1" step="0.01" value="0.55" aria-label="声音音量">
+        </label>
+      </div>
+      <span class="atlas-index" aria-hidden="true">PORTFOLIO<br>2026</span>
     </section>
 
     <!-- 地图区 -->
@@ -71,11 +87,13 @@
       <button class="atlas-dialog-close" type="button" aria-label="关闭详情">×</button>
     </header>
     <p class="atlas-dialog-kicker">A LITTLE PIECE OF MY WORLD</p>
+    <p class="atlas-dialog-subtitle"></p>
     <p class="atlas-dialog-summary"></p>
-    <p class="atlas-dialog-detail"></p>
+    <div class="atlas-dialog-paragraphs"></div>
+    <ul class="atlas-dialog-bullets"></ul>
     <div class="atlas-dialog-tags"></div>
     <a class="atlas-dialog-contact" href="mailto:chenchenliu0315@gmail.com" hidden>发邮件和我聊聊 <span>↗</span></a>
-    <section class="atlas-dialog-works" aria-labelledby="atlas-dialog-works-title">
+    <section class="atlas-dialog-works" aria-labelledby="atlas-dialog-works-title" hidden>
       <div class="atlas-dialog-works-heading">
         <h3 id="atlas-dialog-works-title">作品片段</h3>
         <span>CREATIVE ARCHIVE</span>
