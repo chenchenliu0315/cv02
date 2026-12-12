@@ -121,7 +121,6 @@ function setupHomeAudio() {
   const planetMelody = [0, 4, 7, 12];
   let enabled = false;
   let userMuted = audioPreferences.muted;
-  let autoplayBlocked = false;
   let enablePromise = null;
   let bgmTimer = null;
   let lastMouseNoteAt = -Infinity;
@@ -248,7 +247,6 @@ function setupHomeAudio() {
       return true;
     }).catch((error) => {
       if (error.name === 'NotAllowedError') {
-        autoplayBlocked = true;
         updateToggle(false, '点击开启声音');
       } else {
         console.error('首页音频启动失败。', error);
@@ -309,23 +307,23 @@ function setupHomeAudio() {
 
   function removeFirstGestureListeners() {
     document.removeEventListener('pointerdown', startOnFirstGesture);
-    document.removeEventListener('pointermove', startOnFirstGesture);
     document.removeEventListener('keydown', startOnFirstGesture);
   }
 
   function startOnFirstGesture(event) {
+    if (!event.isTrusted) return;
     if (event.target instanceof Element && event.target.closest('.atlas-audio-controls')) return;
-    if (enabled || userMuted || (autoplayBlocked && event.type === 'pointermove')) return;
-    if (!userMuted) enableSound();
+    if (enabled || userMuted) return;
+    enableSound();
   }
 
-  toggle.addEventListener('click', () => {
+  toggle.addEventListener('click', (event) => {
+    if (!event.isTrusted) return;
     if (enabled) {
       disableSound();
     } else {
       userMuted = false;
       savePreferences();
-      autoplayBlocked = false;
       enableSound();
     }
   });
@@ -338,7 +336,6 @@ function setupHomeAudio() {
       master.gain.setTargetAtTime(volume, context.currentTime, 0.04);
     }
   });
-  document.addEventListener('pointermove', startOnFirstGesture);
   document.addEventListener('pointerdown', startOnFirstGesture);
   document.addEventListener('keydown', startOnFirstGesture);
   if (userMuted) updateToggle(false, '已静音');
